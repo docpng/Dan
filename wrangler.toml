@@ -1,0 +1,43 @@
+name = "sfaa-shop"
+main = "src/index.tsx"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Custom domain. Remove these lines to test on *.workers.dev first.
+routes = [
+  { pattern = "sfaa.shop", custom_domain = true },
+  { pattern = "www.sfaa.shop", custom_domain = true }
+]
+
+# Static files (CSS, JS, favicon). Served directly by Cloudflare, before the Worker runs.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+SITE_URL = "https://sfaa.shop"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sfaa-shop"
+database_id = "614b62ae-0865-4bd4-97a0-5aab04eef350"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "sfaa-shop-images"
+
+# Every 30 minutes: release stock held by abandoned checkouts and recover any
+# paid orders whose Stripe webhook was missed.
+[triggers]
+crons = ["*/30 * * * *"]
+
+[observability]
+enabled = true
+
+# Secrets (set with `npx wrangler secret put NAME`, never put them in this file):
+#   ADMIN_PASSWORD         password for /admin
+#   SESSION_SECRET         long random string used to sign admin sessions
+#   STRIPE_SECRET_KEY      sk_live_... (or sk_test_... while testing)
+#   STRIPE_WEBHOOK_SECRET  whsec_... from the Stripe webhook endpoint
+#   RESEND_API_KEY         re_... from Resend
