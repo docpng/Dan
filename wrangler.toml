@@ -20,7 +20,7 @@ SITE_URL = "https://sfaa.shop"
 [[d1_databases]]
 binding = "DB"
 database_name = "sfaa-shop"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "614b62ae-0865-4bd4-97a0-5aab04eef350"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
